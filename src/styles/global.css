@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f2eb;
+  --bg-card: #fcfbf8;
+  --bg-subtle: #efeae0;
+  --fg-primary: #1a1917;
+  --fg-secondary: #5c574f;
+  --fg-muted: #8c857b;
+  --border-hairline: #e4ded2;
+  --accent-warm: #c96442;
+  --accent-rose: #c85a70;
+  --accent-soft: rgba(201, 100, 66, 0.11);
+  --rose-soft: rgba(200, 90, 112, 0.12);
+  --card-shadow: 0 1px 2px rgba(24, 20, 16, 0.04), 0 8px 24px -12px rgba(24, 20, 16, 0.07);
+}
+
+html.dark {
+  --bg-canvas: #111110;
+  --bg-card: #191816;
+  --bg-subtle: #23211e;
+  --fg-primary: #f2efe9;
+  --fg-secondary: #b3aca0;
+  --fg-muted: #7b756b;
+  --border-hairline: #2b2925;
+  --accent-warm: #e4825f;
+  --accent-rose: #eb8fa0;
+  --accent-soft: rgba(228, 130, 95, 0.14);
+  --rose-soft: rgba(235, 143, 160, 0.14);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 38%),
+    radial-gradient(circle at 88% 8%, var(--rose-soft), transparent 34%);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-serif-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: color-mix(in srgb, var(--fg-muted) 42%, var(--border-hairline));
+}
+
+.avatar-spin {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-spin:hover {
+  transform: rotate(360deg) scale(1.03);
+}
+
+.pill-tab {
+  border-radius: 9999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.78rem;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.16s ease;
+}
+
+.pill-tab:hover {
+  color: var(--fg-primary);
+}
+
+.pill-tab[aria-selected="true"] {
+  background-color: var(--bg-subtle);
+  color: var(--fg-primary);
+  border-color: var(--border-hairline);
+  font-weight: 500;
+}

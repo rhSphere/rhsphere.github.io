@@ -1,0 +1,339 @@
+---
+import { siteConfig } from "../config/site";
+const { anniversaryStart, anniversaryPrefix, anniversaryDateText } = siteConfig.timeCapsule;
+---
+
+<section
+  class="bento-card p-6 sm:p-7 flex flex-col justify-between gap-5"
+  id="time-capsule"
+  data-start={anniversaryStart}
+  data-prefix={anniversaryPrefix}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span
+        class="inline-block w-2 h-2 rounded-full"
+        style="background-color: var(--accent-rose); box-shadow: 0 0 0 4px var(--rose-soft);"
+      ></span>
+      <span class="text-sm font-medium text-[var(--fg-secondary)]" id="capsule-heading">
+        纪念日计时
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1" role="tablist" aria-label="时间卡片模式">
+      <button type="button" class="pill-tab" role="tab" aria-selected="true" data-mode="anniversary">
+        纪念日
+      </button>
+      <button type="button" class="pill-tab" role="tab" aria-selected="false" data-mode="countdown">
+        倒计时
+      </button>
+      <button type="button" class="pill-tab" role="tab" aria-selected="false" data-mode="year">
+        今年进度
+      </button>
+    </div>
+  </div>
+
+  <div data-panel="anniversary" class="space-y-4">
+    <div>
+      <p class="text-xs text-[var(--fg-muted)] mb-1.5">自 {anniversaryDateText} 起</p>
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="text-base text-[var(--fg-secondary)]">{anniversaryPrefix}</span>
+        <span
+          id="anniv-days"
+          class="font-mono-num text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--fg-primary)]"
+        >
+          --
+        </span>
+        <span class="text-base text-[var(--fg-secondary)]">天</span>
+      </div>
+      <p
+        id="anniv-hms"
+        class="font-mono-num text-sm text-[var(--accent-rose)] mt-1.5 tracking-wide"
+      >
+        -- 小时 -- 分 -- 秒
+      </p>
+    </div>
+
+    <div class="space-y-1.5 pt-1">
+      <div class="flex items-center justify-between text-xs text-[var(--fg-muted)]">
+        <span id="next-anniv-label">下一周年进度</span>
+        <span id="next-anniv-left" class="font-mono-num">--</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full overflow-hidden bg-[var(--bg-subtle)]">
+        <div
+          id="next-anniv-bar"
+          class="h-full rounded-full transition-all duration-500"
+          style="width: 0%; background-color: var(--accent-rose);"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-panel="countdown" class="hidden space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <p id="cd-target-title" class="text-xs text-[var(--fg-muted)]">距离跨年元旦</p>
+      <div class="flex items-center gap-1.5 text-xs">
+        <button
+          type="button"
+          id="cd-preset-newyear"
+          class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] underline underline-offset-4 cursor-pointer"
+        >
+          元旦
+        </button>
+        <span class="text-[var(--fg-muted)]">·</span>
+        <button
+          type="button"
+          id="cd-preset-custom"
+          class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] underline underline-offset-4 cursor-pointer"
+        >
+          自定义
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <span class="text-base text-[var(--fg-secondary)]">剩余</span>
+        <span
+          id="cd-days"
+          class="font-mono-num text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--fg-primary)]"
+        >
+          --
+        </span>
+        <span class="text-base text-[var(--fg-secondary)]">天</span>
+      </div>
+      <p id="cd-hms" class="font-mono-num text-sm text-[var(--accent-warm)] mt-1.5 tracking-wide">
+        -- 小时 -- 分 -- 秒
+      </p>
+    </div>
+
+    <form id="cd-editor" class="hidden pt-2 border-t border-[var(--border-hairline)] space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input
+          type="text"
+          id="cd-input-name"
+          placeholder="目标名称（如 下次旅行）"
+          maxlength="24"
+          class="px-3 py-1.5 rounded-lg text-xs bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--fg-primary)] focus:outline-none"
+        />
+        <input
+          type="date"
+          id="cd-input-date"
+          class="font-mono-num px-3 py-1.5 rounded-lg text-xs bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--fg-primary)] focus:outline-none"
+        />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button
+          type="button"
+          id="cd-cancel"
+          class="px-2.5 py-1 text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] cursor-pointer"
+        >
+          取消
+        </button>
+        <button
+          type="submit"
+          class="px-3 py-1 rounded-lg text-xs font-medium text-white cursor-pointer"
+          style="background-color: var(--accent-warm);"
+        >
+          保存倒计时
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div data-panel="year" class="hidden space-y-4">
+    <div>
+      <p id="year-label" class="text-xs text-[var(--fg-muted)] mb-1.5">年度时间刻度</p>
+      <div class="flex items-baseline gap-2.5">
+        <span
+          id="year-pct"
+          class="font-mono-num text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--fg-primary)]"
+        >
+          --%
+        </span>
+        <span id="year-days-summary" class="text-sm text-[var(--fg-secondary)]">已走过 -- 天</span>
+      </div>
+    </div>
+
+    <div class="space-y-1.5 pt-1">
+      <div class="flex items-center justify-between text-xs text-[var(--fg-muted)]">
+        <span id="year-passed-hours" class="font-mono-num">--</span>
+        <span id="year-left-days" class="font-mono-num">剩余 -- 天</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full overflow-hidden bg-[var(--bg-subtle)]">
+        <div
+          id="year-bar"
+          class="h-full rounded-full transition-all duration-500"
+          style="width: 0%; background-color: var(--accent-warm);"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById("time-capsule");
+  if (root) {
+    const startIso = root.getAttribute("data-start") || "2018-04-11T15:40:00+08:00";
+    const startDate = new Date(startIso);
+    const STORAGE_KEY = "aha-custom-countdown";
+
+    const pad = (n: number) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-mode]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
+    const heading = document.getElementById("capsule-heading");
+
+    const titles: Record<string, string> = {
+      anniversary: "纪念日计时",
+      countdown: "目标倒计时",
+      year: "年度进度",
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode || "anniversary";
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === btn)));
+        panels.forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== mode));
+        if (heading) heading.textContent = titles[mode] || "时间胶囊";
+      });
+    });
+
+    const getNextNewYear = (now: Date) => {
+      const y = now.getFullYear() + 1;
+      return {
+        name: `${y} 元旦`,
+        target: new Date(`${y}-01-01T00:00:00+08:00`),
+      };
+    };
+
+    const getActiveCountdown = (now: Date) => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.name && parsed?.date) {
+            const target = new Date(`${parsed.date}T00:00:00+08:00`);
+            if (!Number.isNaN(target.getTime())) {
+              return { name: parsed.name as string, target };
+            }
+          }
+        }
+      } catch {}
+      return getNextNewYear(now);
+    };
+
+    const editor = document.getElementById("cd-editor") as HTMLFormElement | null;
+    const inputName = document.getElementById("cd-input-name") as HTMLInputElement | null;
+    const inputDate = document.getElementById("cd-input-date") as HTMLInputElement | null;
+
+    document.getElementById("cd-preset-custom")?.addEventListener("click", () => {
+      editor?.classList.toggle("hidden");
+      if (inputDate && !inputDate.value) {
+        const tomorrow = new Date(Date.now() + 86400000 * 30);
+        inputDate.value = tomorrow.toISOString().slice(0, 10);
+      }
+    });
+
+    document.getElementById("cd-cancel")?.addEventListener("click", () => {
+      editor?.classList.add("hidden");
+    });
+
+    document.getElementById("cd-preset-newyear")?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      editor?.classList.add("hidden");
+      tick();
+    });
+
+    editor?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = inputName?.value.trim();
+      const date = inputDate?.value;
+      if (name && date) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, date }));
+        editor.classList.add("hidden");
+        tick();
+      }
+    });
+
+    function tick() {
+      const now = new Date();
+
+      const diffMs = Math.max(0, now.getTime() - startDate.getTime());
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      const annivDaysEl = document.getElementById("anniv-days");
+      const annivHmsEl = document.getElementById("anniv-hms");
+      if (annivDaysEl) annivDaysEl.textContent = days.toLocaleString("en-US");
+      if (annivHmsEl) annivHmsEl.textContent = `${pad(hours)} 小时 ${pad(mins)} 分 ${pad(secs)} 秒`;
+
+      let yearsPassed = now.getFullYear() - startDate.getFullYear();
+      let nextAnniv = new Date(startDate);
+      nextAnniv.setFullYear(startDate.getFullYear() + yearsPassed);
+      if (nextAnniv <= now) {
+        yearsPassed += 1;
+        nextAnniv = new Date(startDate);
+        nextAnniv.setFullYear(startDate.getFullYear() + yearsPassed);
+      }
+      const prevAnniv = new Date(nextAnniv);
+      prevAnniv.setFullYear(nextAnniv.getFullYear() - 1);
+      const annivCycleProgress =
+        ((now.getTime() - prevAnniv.getTime()) / (nextAnniv.getTime() - prevAnniv.getTime())) * 100;
+      const daysToNextAnniv = Math.ceil((nextAnniv.getTime() - now.getTime()) / 86400000);
+
+      const nextLabelEl = document.getElementById("next-anniv-label");
+      const nextLeftEl = document.getElementById("next-anniv-left");
+      const nextBarEl = document.getElementById("next-anniv-bar");
+      if (nextLabelEl) nextLabelEl.textContent = `第 ${yearsPassed} 周年进度`;
+      if (nextLeftEl) nextLeftEl.textContent = `还有 ${daysToNextAnniv} 天`;
+      if (nextBarEl) nextBarEl.style.width = `${Math.min(100, Math.max(0, annivCycleProgress)).toFixed(1)}%`;
+
+      const { name, target } = getActiveCountdown(now);
+      const cdTitleEl = document.getElementById("cd-target-title");
+      const cdDaysEl = document.getElementById("cd-days");
+      const cdHmsEl = document.getElementById("cd-hms");
+      const remainMs = target.getTime() - now.getTime();
+      if (cdTitleEl) cdTitleEl.textContent = `目标 · ${name} (${target.toISOString().slice(0, 10)})`;
+      if (remainMs >= 0) {
+        const rSec = Math.floor(remainMs / 1000);
+        if (cdDaysEl) cdDaysEl.textContent = Math.floor(rSec / 86400).toLocaleString("en-US");
+        if (cdHmsEl) {
+          cdHmsEl.textContent = `${pad(Math.floor((rSec % 86400) / 3600))} 小时 ${pad(
+            Math.floor((rSec % 3600) / 60)
+          )} 分 ${pad(rSec % 60)} 秒`;
+        }
+      } else {
+        if (cdDaysEl) cdDaysEl.textContent = "0";
+        if (cdHmsEl) cdHmsEl.textContent = `已到达目标日期`;
+      }
+
+      const y = now.getFullYear();
+      const yStart = new Date(y, 0, 1).getTime();
+      const yEnd = new Date(y + 1, 0, 1).getTime();
+      const yPct = ((now.getTime() - yStart) / (yEnd - yStart)) * 100;
+      const yPassedDays = Math.floor((now.getTime() - yStart) / 86400000);
+      const yLeftDays = Math.ceil((yEnd - now.getTime()) / 86400000);
+
+      const yLabelEl = document.getElementById("year-label");
+      const yPctEl = document.getElementById("year-pct");
+      const ySummaryEl = document.getElementById("year-days-summary");
+      const yHoursEl = document.getElementById("year-passed-hours");
+      const yLeftEl = document.getElementById("year-left-days");
+      const yBarEl = document.getElementById("year-bar");
+
+      if (yLabelEl) yLabelEl.textContent = `${y} 年度进度`;
+      if (yPctEl) yPctEl.textContent = `${yPct.toFixed(2)}%`;
+      if (ySummaryEl) ySummaryEl.textContent = `已过 ${yPassedDays} 天`;
+      if (yHoursEl) yHoursEl.textContent = `${Math.floor((now.getTime() - yStart) / 3600000)} 小时`;
+      if (yLeftEl) yLeftEl.textContent = `剩余 ${yLeftDays} 天`;
+      if (yBarEl) yBarEl.style.width = `${Math.min(100, Math.max(0, yPct)).toFixed(2)}%`;
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  }
+</script>

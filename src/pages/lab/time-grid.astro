@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../config/site";
+---
+
+<BaseLayout
+  title={`时光格子 · ${siteConfig.title}`}
+  description="把 2018 年至今的月度里程碑与年度 52 周摊开成可交互视觉网格。"
+>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+    <header class="flex items-center justify-between mb-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] no-underline"
+      >
+        <span>←</span>
+        <span>返回主页</span>
+      </a>
+      <span class="font-mono-num text-xs text-[var(--fg-muted)]">/lab/time-grid</span>
+    </header>
+
+    <section class="bento-card p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
+            时光格子
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--fg-secondary)] mt-1">
+            悬停或点击任一格子查看对应时间切片，高亮色块代表纪念起点与当前位置。
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1" role="tablist">
+          <button type="button" class="pill-tab" role="tab" aria-selected="true" data-grid-view="months">
+            2018 至今月历
+          </button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-grid-view="weeks">
+            今年 52 周
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="grid-inspector"
+        class="px-4 py-3 rounded-xl bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs"
+      >
+        <span id="inspector-title" class="font-medium text-[var(--fg-primary)]">正在加载时间刻度…</span>
+        <span id="inspector-detail" class="font-mono-num text-[var(--fg-secondary)]"></span>
+      </div>
+
+      <div id="grid-canvas" class="grid gap-2"></div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--fg-muted)] pt-2 border-t border-[var(--border-hairline)]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-[4px]" style="background-color: var(--accent-rose);"></span>
+          2018.04 纪念起点
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-[4px]" style="background-color: var(--accent-warm);"></span>
+          当前所在刻度
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-[4px] bg-[var(--fg-muted)] opacity-35"></span>
+          已走过
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-[4px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)]"></span>
+          未到来
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("grid-canvas");
+    const titleEl = document.getElementById("inspector-title");
+    const detailEl = document.getElementById("inspector-detail");
+    const viewBtns = document.querySelectorAll<HTMLButtonElement>("[data-grid-view]");
+
+    function render(mode: string) {
+      if (!canvas) return;
+      canvas.innerHTML = "";
+      const now = new Date();
+      const curY = now.getFullYear();
+      const curM = now.getMonth() + 1;
+
+      if (mode === "months") {
+        canvas.style.gridTemplateColumns = "3rem repeat(12, minmax(0, 1fr))";
+        const startYear = 2018;
+        let passedCount = 0;
+        for (let y = startYear; y <= curY; y++) {
+          const yearTag = document.createElement("span");
+          yearTag.className =
+            "font-mono-num text-xs text-[var(--fg-muted)] flex items-center select-none";
+          yearTag.textContent = String(y);
+          canvas.appendChild(yearTag);
+
+          for (let m = 1; m <= 12; m++) {
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.className =
+              "h-7 sm:h-8 rounded-md transition-transform hover:scale-110 focus:outline-none cursor-pointer border";
+
+            const isOrigin = y === 2018 && m === 4;
+            const isCurrent = y === curY && m === curM;
+            const isPast = y < curY || (y === curY && m < curM);
+            if (isPast || isCurrent) passedCount++;
+
+            let note = isPast ? "已走过" : "未到来";
+            if (isOrigin) {
+              cell.style.backgroundColor = "var(--accent-rose)";
+              cell.style.borderColor = "var(--accent-rose)";
+              note = "2018.04.11 纪念日起点";
+            } else if (isCurrent) {
+              cell.style.backgroundColor = "var(--accent-warm)";
+              cell.style.borderColor = "var(--accent-warm)";
+              note = "当下所在月份";
+            } else if (isPast) {
+              cell.style.backgroundColor = "color-mix(in srgb, var(--fg-muted) 34%, transparent)";
+              cell.style.borderColor = "transparent";
+            } else {
+              cell.style.backgroundColor = "var(--bg-subtle)";
+              cell.style.borderColor = "var(--border-hairline)";
+            }
+
+            const label = `${y} 年 ${String(m).padStart(2, "0")} 月`;
+            cell.setAttribute("aria-label", `${label} · ${note}`);
+            const showInfo = () => {
+              if (titleEl) titleEl.textContent = label;
+              if (detailEl) detailEl.textContent = note;
+            };
+            cell.addEventListener("mouseenter", showInfo);
+            cell.addEventListener("click", showInfo);
+            canvas.appendChild(cell);
+          }
+        }
+        if (titleEl) titleEl.textContent = `2018 年至今共走过 ${passedCount} 个月份刻度`;
+        if (detailEl) detailEl.textContent = `当前 ${curY}.${String(curM).padStart(2, "0")}`;
+      } else {
+        canvas.style.gridTemplateColumns = "repeat(13, minmax(0, 1fr))";
+        const yearStart = new Date(curY, 0, 1);
+        const currentWeek = Math.min(
+          52,
+          Math.max(1, Math.ceil((now.getTime() - yearStart.getTime()) / (7 * 86400000)))
+        );
+        for (let w = 1; w <= 52; w++) {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className =
+            "h-8 sm:h-10 rounded-md transition-transform hover:scale-110 focus:outline-none cursor-pointer border";
+          const isCurrent = w === currentWeek;
+          const isPast = w < currentWeek;
+          let note = isPast ? "本年度已度过" : "本年度待开启";
+          if (isCurrent) {
+            cell.style.backgroundColor = "var(--accent-warm)";
+            cell.style.borderColor = "var(--accent-warm)";
+            note = "当前所在周";
+          } else if (isPast) {
+            cell.style.backgroundColor = "color-mix(in srgb, var(--fg-muted) 34%, transparent)";
+            cell.style.borderColor = "transparent";
+          } else {
+            cell.style.backgroundColor = "var(--bg-subtle)";
+            cell.style.borderColor = "var(--border-hairline)";
+          }
+          const label = `${curY} 年 第 ${String(w).padStart(2, "0")} 周`;
+          const showInfo = () => {
+            if (titleEl) titleEl.textContent = label;
+            if (detailEl) detailEl.textContent = note;
+          };
+          cell.addEventListener("mouseenter", showInfo);
+          cell.addEventListener("click", showInfo);
+          canvas.appendChild(cell);
+        }
+        if (titleEl) titleEl.textContent = `${curY} 年第 ${currentWeek} / 52 周`;
+        if (detailEl) detailEl.textContent = `剩余 ${52 - currentWeek} 周`;
+      }
+    }
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.gridView || "months";
+        viewBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        render(v);
+      });
+    });
+
+    render("months");
+  </script>
+</BaseLayout>

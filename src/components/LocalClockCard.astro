@@ -1,0 +1,57 @@
+---
+import { siteConfig } from "../config/site";
+---
+
+<section class="bento-card p-6 flex flex-col justify-between gap-4">
+  <div class="flex items-center justify-between text-xs text-[var(--fg-muted)]">
+    <span>{siteConfig.profile.location} · UTC+8</span>
+    <span class="inline-flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      Online
+    </span>
+  </div>
+
+  <div>
+    <p
+      id="shanghai-clock"
+      class="font-mono-num text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg-primary)]"
+    >
+      --:--:--
+    </p>
+    <p id="shanghai-date" class="text-xs text-[var(--fg-muted)] mt-1">--</p>
+  </div>
+
+  <p class="text-xs text-[var(--fg-secondary)] leading-relaxed pt-2 border-t border-[var(--border-hairline)]">
+    {siteConfig.profile.status}
+  </p>
+</section>
+
+<script>
+  const clockEl = document.getElementById("shanghai-clock");
+  const dateEl = document.getElementById("shanghai-date");
+
+  function updateClock() {
+    const now = new Date();
+    if (clockEl) {
+      clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Shanghai",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(now);
+    }
+    if (dateEl) {
+      dateEl.textContent = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long",
+      }).format(now);
+    }
+  }
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+</script>

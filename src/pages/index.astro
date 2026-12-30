@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeCapsuleCard from "../components/TimeCapsuleCard.astro";
+import LocalClockCard from "../components/LocalClockCard.astro";
+import { siteConfig } from "../config/site";
+---
+
+<BaseLayout>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+    <header class="flex items-center justify-between mb-6">
+      <a href="/" class="inline-flex items-baseline gap-2 no-underline">
+        <span class="font-serif-display italic text-2xl text-[var(--fg-primary)]">aha.</span>
+        <span class="font-mono-num text-xs text-[var(--fg-muted)]">rhsphere.com</span>
+      </a>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="切换明暗主题"
+        class="px-3 py-1.5 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer transition-colors"
+      >
+        <span id="theme-label">外观切换</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+      <section class="bento-card md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <img
+            src={siteConfig.profile.avatar}
+            alt={siteConfig.profile.name}
+            width="76"
+            height="76"
+            class="avatar-spin w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-full object-cover border border-[var(--border-hairline)] shrink-0"
+          />
+          <div>
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
+              {siteConfig.profile.name}
+            </h1>
+            <p class="font-mono-num text-xs text-[var(--fg-muted)] mt-0.5">
+              {siteConfig.profile.handle}
+            </p>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-[15px] leading-relaxed text-[var(--fg-secondary)]">
+          {siteConfig.profile.headline}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          {
+            siteConfig.socials.map((item) => (
+              <a
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-subtle)] text-[var(--fg-primary)] hover:opacity-85 transition-opacity no-underline"
+              >
+                <span>{item.title}</span>
+                <span aria-hidden="true" class="text-[var(--fg-muted)]">↗</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="md:col-span-5 flex">
+        <div class="w-full flex [&>section]:w-full">
+          <LocalClockCard />
+        </div>
+      </div>
+
+      <div class="md:col-span-7 flex [&>section]:w-full">
+        <TimeCapsuleCard />
+      </div>
+
+      <section class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-[var(--fg-secondary)]">实验游乐场</span>
+          <span class="font-mono-num text-[11px] px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-warm)]">
+            /lab
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          {
+            siteConfig.labs.map((lab) => (
+              <a
+                href={lab.href}
+                class="group block p-4 rounded-2xl bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] transition-all no-underline"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors">
+                    {lab.title}
+                  </h2>
+                  <span class="text-xs text-[var(--fg-muted)] group-hover:translate-x-0.5 transition-transform">
+                    →
+                  </span>
+                </div>
+                <p class="text-xs text-[var(--fg-secondary)] leading-relaxed mt-1.5">
+                  {lab.summary}
+                </p>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bento-card md:col-span-7 p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-[var(--fg-secondary)]">开源代码与归档</span>
+          <a
+            href="https://github.com/rhSphere?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] no-underline"
+          >
+            全部仓库 ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {
+            siteConfig.projects.map((repo) => (
+              <a
+                href={repo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] flex flex-col justify-between gap-3 no-underline transition-all"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-mono-num text-xs font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors truncate">
+                      {repo.name}
+                    </span>
+                    <span class="text-[11px] text-[var(--fg-muted)]">↗</span>
+                  </div>
+                  <p class="text-xs text-[var(--fg-secondary)] leading-relaxed mt-1.5">
+                    {repo.description}
+                  </p>
+                </div>
+                <span class="font-mono-num text-[11px] text-[var(--fg-muted)]">{repo.lang}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-[var(--fg-secondary)]">神奇的链接</span>
+          <span class="text-xs text-[var(--fg-muted)]">旧站留存</span>
+        </div>
+
+        <ul class="space-y-2 m-0 p-0 list-none">
+          {
+            siteConfig.bookmarks.map((bm) => (
+              <li>
+                <a
+                  href={bm.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-[var(--bg-subtle)] transition-colors no-underline"
+                >
+                  <span class="text-xs sm:text-[13px] text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors truncate">
+                    {bm.title}
+                  </span>
+                  <span class="font-mono-num text-[11px] text-[var(--fg-muted)] shrink-0">
+                    {bm.meta} ↗
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <footer class="mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--fg-muted)] px-1">
+      <span>© 2018 – {new Date().getFullYear()} Depeng Lu</span>
+      <span class="font-mono-num">aha.rhsphere.com</span>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    const syncLabel = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      if (label) label.textContent = isDark ? "浅色模式" : "深色模式";
+    };
+    syncLabel();
+    btn?.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("aha-theme", isDark ? "dark" : "light");
+      syncLabel();
+    });
+  </script>
+</BaseLayout>
