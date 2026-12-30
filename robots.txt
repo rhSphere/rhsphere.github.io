@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aha.rhsphere.com/sitemap.xml
