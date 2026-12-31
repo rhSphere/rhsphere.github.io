@@ -4,13 +4,6 @@ export interface LinkItem {
   meta?: string;
 }
 
-export interface ProjectItem {
-  name: string;
-  description: string;
-  lang: string;
-  href: string;
-}
-
 export interface LabItem {
   title: string;
   summary: string;
@@ -48,26 +41,6 @@ export const siteConfig = {
       tag: "Interactive",
     },
   ] satisfies LabItem[],
-  projects: [
-    {
-      name: "leetcode-cpp",
-      description: "常见数据结构与算法题解的 C++ 实现整理。",
-      lang: "C++",
-      href: "https://github.com/rhSphere/leetcode-cpp",
-    },
-    {
-      name: "all-netty",
-      description: "Netty 异步事件驱动网络模型与协议通信实践。",
-      lang: "Java",
-      href: "https://github.com/rhSphere/all-netty",
-    },
-    {
-      name: "rocketmq-example",
-      description: "分布式消息队列事务消息与可靠性投递验证代码。",
-      lang: "Java",
-      href: "https://github.com/rhSphere/rocketmq-example",
-    },
-  ] satisfies ProjectItem[],
   bookmarks: [
     {
       title: "2015 年 8 月 318 川藏线骑行记",

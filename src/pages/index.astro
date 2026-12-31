@@ -117,47 +117,55 @@ const recentNotes = (await getVisibleNotes()).slice(0, 3);
         </div>
       </section>
 
-      <section class="bento-card md:col-span-7 p-6 sm:p-7 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium text-[var(--fg-secondary)]">开源代码与归档</span>
-          <a
-            href="https://github.com/rhSphere?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] no-underline"
-          >
-            全部仓库 ↗
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {
-            siteConfig.projects.map((repo) => (
+      {
+        recentNotes.length > 0 && (
+          <section class="bento-card md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-[var(--fg-secondary)]">随笔札记</span>
               <a
-                href={repo.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] flex flex-col justify-between gap-3 no-underline transition-all"
+                href="/notes/"
+                class="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] no-underline"
               >
-                <div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="font-mono-num text-xs font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors truncate">
-                      {repo.name}
-                    </span>
-                    <span class="text-[11px] text-[var(--fg-muted)]">↗</span>
-                  </div>
-                  <p class="text-xs text-[var(--fg-secondary)] leading-relaxed mt-1.5">
-                    {repo.description}
-                  </p>
-                </div>
-                <span class="font-mono-num text-[11px] text-[var(--fg-muted)]">{repo.lang}</span>
+                全部随笔 →
               </a>
-            ))
-          }
-        </div>
-      </section>
+            </div>
 
-      <section class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <ul class="space-y-2.5 m-0 p-0 list-none">
+              {recentNotes.map((note) => (
+                <li>
+                  <a
+                    href={`/notes/${note.id}/`}
+                    class="group block p-4 rounded-2xl bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] transition-all no-underline"
+                  >
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="text-sm font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors">
+                        {note.data.title}
+                      </span>
+                      {note.data.date && (
+                        <time class="font-mono-num text-xs text-[var(--fg-muted)] shrink-0">
+                          {formatNoteDate(note.data.date)}
+                        </time>
+                      )}
+                    </div>
+                    {note.data.summary && (
+                      <p class="text-xs text-[var(--fg-secondary)] leading-relaxed mt-1.5">
+                        {note.data.summary}
+                      </p>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section
+        class:list={[
+          "bento-card p-6 sm:p-7 flex flex-col justify-between gap-4",
+          recentNotes.length > 0 ? "md:col-span-5" : "md:col-span-12",
+        ]}
+      >
         <div class="flex items-center justify-between">
           <span class="text-sm font-medium text-[var(--fg-secondary)]">神奇的链接</span>
           <span class="text-xs text-[var(--fg-muted)]">旧站留存</span>
@@ -185,49 +193,6 @@ const recentNotes = (await getVisibleNotes()).slice(0, 3);
           }
         </ul>
       </section>
-
-      {
-        recentNotes.length > 0 && (
-          <section class="bento-card md:col-span-12 p-6 sm:p-7 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-medium text-[var(--fg-secondary)]">随笔札记</span>
-              <a
-                href="/notes/"
-                class="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] no-underline"
-              >
-                全部随笔 →
-              </a>
-            </div>
-
-            <ul class="divide-y divide-[var(--border-hairline)] m-0 p-0 list-none">
-              {recentNotes.map((note) => (
-                <li>
-                  <a
-                    href={`/notes/${note.id}/`}
-                    class="group py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 no-underline"
-                  >
-                    <div class="flex items-baseline gap-2.5 min-w-0">
-                      <span class="text-sm font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors">
-                        {note.data.title}
-                      </span>
-                      {note.data.summary && (
-                        <span class="hidden sm:inline text-xs text-[var(--fg-muted)] truncate">
-                          {note.data.summary}
-                        </span>
-                      )}
-                    </div>
-                    {note.data.date && (
-                      <time class="font-mono-num text-xs text-[var(--fg-muted)] shrink-0">
-                        {formatNoteDate(note.data.date)}
-                      </time>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
     </div>
 
     <footer class="mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--fg-muted)] px-1">
