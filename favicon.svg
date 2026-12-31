@@ -1,5 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#181615"/>
-  <circle cx="32" cy="32" r="17" fill="none" stroke="#d97757" stroke-width="4"/>
-  <circle cx="42" cy="22" r="4" fill="#f4efe8"/>
+  <defs>
+    <linearGradient id="aha-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#da744d"/>
+      <stop offset="100%" stop-color="#c4546c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#aha-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="21.5"
+    ry="10.5"
+    transform="rotate(-30 32 32)"
+    fill="none"
+    stroke="#fcfbf8"
+    stroke-opacity="0.82"
+    stroke-width="3"
+    stroke-dasharray="46 14 38 14"
+    stroke-linecap="round"
+  />
+  <path d="M32 15 C33.3 25.2 38.8 30.7 49 32 C38.8 33.3 33.3 38.8 32 49 C30.7 38.8 25.2 33.3 15 32 C25.2 30.7 30.7 25.2 32 15 Z" fill="#fcfbf8"/>
+  <circle cx="48.5" cy="17.5" r="3" fill="#fcfbf8" fill-opacity="0.95"/>
 </svg>
