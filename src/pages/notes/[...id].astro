@@ -1,0 +1,92 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../config/site";
+import { formatNoteDate, getVisibleNotes } from "../../utils/notes";
+
+export async function getStaticPaths() {
+  const notes = await getVisibleNotes();
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout
+  title={`${note.data.title} · ${siteConfig.title}`}
+  description={note.data.summary || siteConfig.description}
+>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+    <header class="flex items-center justify-between mb-8">
+      <a
+        href="/notes/"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] no-underline"
+      >
+        <span>←</span>
+        <span>返回随笔列表</span>
+      </a>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="切换明暗主题"
+        class="px-3 py-1.5 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer transition-colors"
+      >
+        <span id="theme-label">外观切换</span>
+      </button>
+    </header>
+
+    <article class="bento-card p-6 sm:p-10">
+      <header class="pb-6 mb-7 border-b border-[var(--border-hairline)] space-y-3">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-[var(--fg-primary)]">
+          {note.data.title}
+        </h1>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--fg-muted)]">
+          {
+            note.data.date && (
+              <time class="font-mono-num">{formatNoteDate(note.data.date)}</time>
+            )
+          }
+          {
+            note.data.tags.map((tag) => (
+              <span class="px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--fg-secondary)]">
+                #{tag}
+              </span>
+            ))
+          }
+          {
+            note.data.draft && (
+              <span class="font-mono-num px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-warm)]">
+                草稿预览（线上隐藏）
+              </span>
+            )
+          }
+        </div>
+      </header>
+
+      <div class="prose-note">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const btn = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    const syncLabel = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      if (label) label.textContent = isDark ? "浅色模式" : "深色模式";
+    };
+    syncLabel();
+    btn?.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("aha-theme", isDark ? "dark" : "light");
+      syncLabel();
+    });
+  </script>
+</BaseLayout>

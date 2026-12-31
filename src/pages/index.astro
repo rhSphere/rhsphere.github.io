@@ -3,6 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TimeCapsuleCard from "../components/TimeCapsuleCard.astro";
 import LocalClockCard from "../components/LocalClockCard.astro";
 import { siteConfig } from "../config/site";
+import { formatNoteDate, getVisibleNotes } from "../utils/notes";
+
+const recentNotes = (await getVisibleNotes()).slice(0, 3);
 ---
 
 <BaseLayout>
@@ -13,14 +16,22 @@ import { siteConfig } from "../config/site";
         <span class="font-mono-num text-xs text-[var(--fg-muted)]">rhsphere.com</span>
       </a>
 
-      <button
-        type="button"
-        id="theme-toggle"
-        aria-label="切换明暗主题"
-        class="px-3 py-1.5 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer transition-colors"
-      >
-        <span id="theme-label">外观切换</span>
-      </button>
+      <div class="flex items-center gap-3">
+        <a
+          href="/notes/"
+          class="px-3 py-1.5 rounded-full text-xs text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] hover:bg-[var(--bg-subtle)] no-underline transition-colors"
+        >
+          随笔
+        </a>
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="切换明暗主题"
+          class="px-3 py-1.5 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] cursor-pointer transition-colors"
+        >
+          <span id="theme-label">外观切换</span>
+        </button>
+      </div>
     </header>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
@@ -174,6 +185,49 @@ import { siteConfig } from "../config/site";
           }
         </ul>
       </section>
+
+      {
+        recentNotes.length > 0 && (
+          <section class="bento-card md:col-span-12 p-6 sm:p-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-[var(--fg-secondary)]">随笔札记</span>
+              <a
+                href="/notes/"
+                class="text-xs text-[var(--fg-muted)] hover:text-[var(--fg-primary)] no-underline"
+              >
+                全部随笔 →
+              </a>
+            </div>
+
+            <ul class="divide-y divide-[var(--border-hairline)] m-0 p-0 list-none">
+              {recentNotes.map((note) => (
+                <li>
+                  <a
+                    href={`/notes/${note.id}/`}
+                    class="group py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 no-underline"
+                  >
+                    <div class="flex items-baseline gap-2.5 min-w-0">
+                      <span class="text-sm font-medium text-[var(--fg-primary)] group-hover:text-[var(--accent-warm)] transition-colors">
+                        {note.data.title}
+                      </span>
+                      {note.data.summary && (
+                        <span class="hidden sm:inline text-xs text-[var(--fg-muted)] truncate">
+                          {note.data.summary}
+                        </span>
+                      )}
+                    </div>
+                    {note.data.date && (
+                      <time class="font-mono-num text-xs text-[var(--fg-muted)] shrink-0">
+                        {formatNoteDate(note.data.date)}
+                      </time>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
     </div>
 
     <footer class="mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--fg-muted)] px-1">
