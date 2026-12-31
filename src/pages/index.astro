@@ -196,7 +196,7 @@ const recentNotes = (await getVisibleNotes()).slice(0, 3);
     </div>
 
     <footer class="mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--fg-muted)] px-1">
-      <span>© 2018 – {new Date().getFullYear()} Depeng Lu</span>
+      <span>© 2018 – {new Date().getFullYear()} {siteConfig.profile.name}</span>
       <span class="font-mono-num">aha.rhsphere.com</span>
     </footer>
   </main>

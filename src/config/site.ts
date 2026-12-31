@@ -13,11 +13,11 @@ export interface LabItem {
 
 export const siteConfig = {
   siteUrl: "https://aha.rhsphere.com",
-  title: "Depeng Lu · rhSphere",
-  description: "Depeng Lu (rhSphere) 的个人主页与数字自留地。",
+  title: "aha · rhSphere",
+  description: "rhSphere 的个人主页与数字自留地。",
   profile: {
-    name: "Depeng Lu",
-    handle: "@rhSphere",
+    name: "rhSphere",
+    handle: "aha.rhsphere.com",
     headline: "专注于后端架构、分布式系统与高并发工程实践，平时在这里留存一些随手做的小工具和时间切片。",
     location: "Shanghai",
     timezone: "Asia/Shanghai",
